@@ -1,0 +1,62 @@
+# Private docs (specs, working artifacts)
+/whet-private-docs/
+
+# Go build artifacts
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go test/coverage
+coverage.out
+coverage.html
+*.test
+
+# Go module (vendor not used)
+/vendor/
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/
+
+# Embedded frontend build (regenerated)
+/embedded/dist/
+
+# SQLite databases
+*.db
+*.db-wal
+*.db-shm
+
+# GoReleaser
+/dist/
+/.release-notes.md
+
+# Taskfile cache
+/.task/
+
+# AI agent tooling — kept local to the author's workflow
+/.claude/
+/.codex/
+/CLAUDE.md
+
+# Secrets — defensive
+.env
+.env.*
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Agent Working Dirs
+/.gocache/
+/.golangci-cache/
+/.tmp/

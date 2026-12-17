@@ -1,0 +1,28 @@
+version: "2"
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+
+linters:
+  enable:
+    - govet
+    - errcheck
+    - staticcheck
+    - unused
+    - ineffassign
+    - funlen
+    - lll
+    - misspell
+  settings:
+    funlen:
+      lines: 60
+      statements: 40
+    lll:
+      line-length: 120
+  exclusions:
+    rules:
+      - path: "_test\\.go"
+        linters:
+          - funlen

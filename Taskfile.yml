@@ -1,0 +1,66 @@
+version: "3"
+
+vars:
+  BINARY_NAME: whet
+  BIN_DIR: ./bin
+  CMD_PATH: ./cmd/whet
+  # RACE enables the -race flag. Set to empty string to disable (e.g., on
+  # Windows without GCC). CI environments with GCC available should use
+  # RACE=-race to enable the race detector.
+  RACE: '{{default "-race" .RACE}}'
+  # VERSION is injected into the binary via ldflags. Override on the CLI:
+  #   task build VERSION=v0.1.0-rc1
+  VERSION: '{{default "v0.0.0-dev" .VERSION}}'
+
+tasks:
+  build:
+    desc: Build the whet binary to ./bin/ (optionally VERSION=vX.Y.Z)
+    cmds:
+      - go build -ldflags "-X github.com/mbell-nzl/whet/internal/cli.Version={{.VERSION}}" -o "{{.BIN_DIR}}/{{.BINARY_NAME}}{{exeExt}}" {{.CMD_PATH}}
+
+  test:
+    desc: Run unit tests with race detection
+    cmds:
+      - go test {{.RACE}} ./...
+
+  fmt:
+    desc: Format Go code with goimports/gofmt
+    cmds:
+      - goimports -w .
+      - gofmt -w .
+
+  lint:
+    desc: Run golangci-lint
+    cmds:
+      - golangci-lint run ./...
+
+  cover:
+    desc: Run tests with coverage report
+    cmds:
+      - go test {{.RACE}} -coverprofile=coverage.out ./...
+      - go tool cover -func=coverage.out
+      - go tool cover -html=coverage.out -o coverage.html
+
+  integration:
+    desc: Run integration-tagged tests
+    cmds:
+      - go test {{.RACE}} -tags integration ./...
+
+  check:
+    desc: Run all quality checks (fmt, lint, cover, integration)
+    cmds:
+      - task: fmt
+      - task: lint
+      - task: cover
+      - task: integration
+
+  release:
+    desc: Cut a release using GoReleaser (requires GITHUB_TOKEN in env)
+    cmds:
+      - sh .github/release-notes.sh > .release-notes.md
+      - goreleaser release --clean --release-notes .release-notes.md
+
+  release-snapshot:
+    desc: Dry-run release build — builds all platforms locally, no publish
+    cmds:
+      - goreleaser release --snapshot --clean
