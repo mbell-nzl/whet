@@ -25,6 +25,10 @@ and put the `whet` binary somewhere on your `PATH`.
 go install github.com/mbell-nzl/whet/cmd/whet@latest
 ```
 
+GitHub release binaries show the release tag in `whet version`. Builds from
+`go install` show `v0.0.0-dev`. To check the installed module version, run
+`go version -m "$(command -v whet)"` in a POSIX shell.
+
 ---
 
 ## 60-second quickstart

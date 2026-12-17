@@ -40,6 +40,9 @@ This project uses [Task](https://taskfile.dev) as its build tool:
 - `task cover` — run tests with coverage
 - `task check` — run all quality checks
 
+The race-enabled suites allow 35 minutes per package. To override the timeout,
+run `task test TEST_TIMEOUT=15m` or set `TEST_TIMEOUT` in the environment.
+
 See `AGENTS.md` for project conventions and architecture notes.
 
 ## Releasing

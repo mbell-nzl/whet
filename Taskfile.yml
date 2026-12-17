@@ -8,6 +8,8 @@ vars:
   # Windows without GCC). CI environments with GCC available should use
   # RACE=-race to enable the race detector.
   RACE: '{{default "-race" .RACE}}'
+  # The SQLite CLI tests can exceed Go's default 10m under -race.
+  TEST_TIMEOUT: '{{default "35m" .TEST_TIMEOUT}}'
   # VERSION is injected into the binary via ldflags. Override on the CLI:
   #   task build VERSION=v0.1.0-rc1
   VERSION: '{{default "v0.0.0-dev" .VERSION}}'
@@ -21,7 +23,7 @@ tasks:
   test:
     desc: Run unit tests with race detection
     cmds:
-      - go test {{.RACE}} ./...
+      - go test {{.RACE}} -timeout={{.TEST_TIMEOUT}} ./...
 
   fmt:
     desc: Format Go code with goimports/gofmt
@@ -37,14 +39,14 @@ tasks:
   cover:
     desc: Run tests with coverage report
     cmds:
-      - go test {{.RACE}} -coverprofile=coverage.out ./...
+      - go test {{.RACE}} -timeout={{.TEST_TIMEOUT}} -coverprofile=coverage.out ./...
       - go tool cover -func=coverage.out
       - go tool cover -html=coverage.out -o coverage.html
 
   integration:
     desc: Run integration-tagged tests
     cmds:
-      - go test {{.RACE}} -tags integration ./...
+      - go test {{.RACE}} -timeout={{.TEST_TIMEOUT}} -tags integration ./...
 
   check:
     desc: Run all quality checks (fmt, lint, cover, integration)

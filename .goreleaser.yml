@@ -9,6 +9,8 @@ before:
 builds:
   - main: ./cmd/whet
     binary: whet
+    flags:
+      - -trimpath
     env:
       - CGO_ENABLED=0
     goos:
